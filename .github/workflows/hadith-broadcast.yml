@@ -23,8 +23,9 @@ jobs:
           sleep 35
 
       - name: Trigger Daily Broadcast
+        env:
+          TOKEN: ${{ secrets.CRON_SECRET_TOKEN }}
         run: |
-          TOKEN="5aae48d9ba937e7fb67b8dd4acd54648"
           echo "Triggering authenticated daily broadcast..."
           
           # Retry up to 3 times
