@@ -15,6 +15,9 @@ logger = logging.getLogger(__name__)
 # Telegram message length limit
 TELEGRAM_MAX_MESSAGE_LENGTH: int = 4096
 
+# Default public bot invite link appended to daily Hadith messages
+DEFAULT_BOT_INVITE_URL: str = "https://t.me/daily_hadith_aman_bot"
+
 
 @dataclass(frozen=True)
 class NotificationPayload:
@@ -45,6 +48,7 @@ def format_daily_hadith_message(
     source_url: str,
     ai_reflection: str | None = None,
     ai_reflection_status: str | None = None,
+    bot_invite_url: str | None = DEFAULT_BOT_INVITE_URL,
 ) -> NotificationPayload:
     """
     Assemble the canonical notification payload using clean Telegram HTML formatting.
@@ -84,6 +88,17 @@ def format_daily_hadith_message(
                     escape_html(clean_reflection),
                 ]
             )
+
+    # Append bot invite link footer after canonical source and reflection
+    clean_invite_url = (bot_invite_url or "").strip()
+    if clean_invite_url:
+        lines.extend(
+            [
+                "",
+                "━━━━━━━━━━━━━━",
+                f"📩 <b>Get daily authentic Hadith:</b> {escape_html(clean_invite_url)}",
+            ]
+        )
 
     assembled = "\n".join(lines)
 
